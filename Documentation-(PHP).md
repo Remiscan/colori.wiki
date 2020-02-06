@@ -31,7 +31,7 @@ To be able to use colori.php's functions, you need to create a `Couleur`-type ob
      "name": "red"
     }
 
-The parameter in `new Couleur(parameter)` must be a string in a supported format [according to the CSS specification about color formats](https://drafts.csswg.org/css-color/#colorunits).
+The parameter in `new Couleur($parameter)` must be a string in a supported format [according to the CSS specification about color formats](https://drafts.csswg.org/css-color/#colorunits).
 
 The `Couleur`-type object thus created stores 10 properties from its color. Each numerical value of these properties is clamped to the [0, 1] interval.
 
@@ -44,7 +44,7 @@ The `Couleur`-type object thus created stores 10 properties from its color. Each
 
 ### Express a color in different formats
 
-You can get the string containing the expression of the color in the desired format by using the `hex`, `rgb` and `hsl` properties:
+You can get the string containing the expression of the color in the desired format by using the `hex()`, `rgb()` and `hsl()` methods:
 
     $rouge->hex() == '#ff0000'
     $rouge->rgb() == 'rgb(255, 0, 0)'
