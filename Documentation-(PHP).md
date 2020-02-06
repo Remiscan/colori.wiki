@@ -10,7 +10,7 @@ You need to download the file `colori.php`, then just import it into your PHP co
 
 The `colori.php` file starts with `class Couleur`. You can replace `Couleur` by any other name you want to use. Remember this any time you read `Couleur` on this page.
 
-(Note: _**couleur**_ means _**colors**_ in French.)
+(Note: _**couleur**_ means _**color**_ in French.)
 
 ### Create a color
 
