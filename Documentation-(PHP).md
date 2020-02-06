@@ -91,7 +91,7 @@ To calculate the contrast between two colors, for example to check if it passes 
     $blanc = new Couleur('white');
     $noir = new Couleur('black');
 
-    Colore::contrast($noir, $blanc) == 21
+    Couleur::contrast($noir, $blanc) == 21
 
 The `contrastedText` method tells you if black or white text would have better contast on a colored background:
 
