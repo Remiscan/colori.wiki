@@ -28,7 +28,7 @@ To be able to use colori.php's functions, you need to create a `Couleur`-type ob
       public 'w' => float 0
       public 'bk' => float 0
       public 'a' => float 1
-      public 'name' => 'red'
+      public 'name' => string 'red'
 
 The parameter in `new Couleur($parameter)` must be a string in a supported format [according to the CSS specification about color formats](https://drafts.csswg.org/css-color/#colorunits).
 
