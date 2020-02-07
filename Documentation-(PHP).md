@@ -18,18 +18,17 @@ To be able to use colori.php's functions, you need to create a `Couleur`-type ob
 
     $rouge = new Couleur('red');
 
-    $rouge == {
-     "r": 1,
-     "g": 0,
-     "b": 0,
-     "a": 1,
-     "h": 0,
-     "s": 1,
-     "l": 0.5,
-     "w": 0,
-     "bk": 0,
-     "name": "red"
-    }
+    $rouge == object(Couleur)[1]
+      public 'r' => float 1
+      public 'g' => float 0
+      public 'b' => float 0
+      public 'h' => float 0
+      public 's' => float 1
+      public 'l' => float 0.5
+      public 'w' => float 0
+      public 'bk' => float 0
+      public 'a' => float 1
+      public 'name' => 'red'
 
 The parameter in `new Couleur($parameter)` must be a string in a supported format [according to the CSS specification about color formats](https://drafts.csswg.org/css-color/#colorunits).
 
