@@ -1,20 +1,20 @@
 **colori.php** is a PHP library to convert a color into its different CSS-supported formats (RGB, HSL, HWB), and to manipulate colors with some useful functions (blend two colors, calculate their contrast, etc.).
 
-(Note: _**colori**_ means _**colors**_ in Italian.)
+(Note: _**colori**_ means _**colors**_ in Italian. The singular is _**colore**_.)
 
-### How to use colori.php
+## How to use colori.php
 
-You need to download the file `colori.php`, then just import it into your PHP code like this:
+You need to download the file [colori.php](/colori/colori.php), then just import it into your PHP code like this:
 
     require_once 'colori.php';
 
-The `colori.php` file starts with `class Couleur`. You can replace `Couleur` by any other name you want to use. Remember this any time you read `Couleur` on this page.
+The `colori.php` file starts with `class Couleur`. You can replace `Couleur` by any other name you want to give to the class. Remember this any time you read `Couleur` on this page.
 
 (Note: _**couleur**_ means _**color**_ in French.)
 
-### Create a color
+## Create a color
 
-To be able to use colori.php's functions, you need to create a `Couleur`-type object:
+To be able to use colori.php's functions, you need to create a `Couleur`\-type object:
 
     $rouge = new Couleur('red');
 
@@ -30,20 +30,20 @@ To be able to use colori.php's functions, you need to create a `Couleur`-type ob
       public 'a' => float 1
       public 'name' => string 'red'
 
-The parameter in `new Couleur($parameter)` must be a string in a supported format [according to the CSS specification about color formats](https://drafts.csswg.org/css-color/#colorunits).
+The parameter in `new Couleur($parametre)` must be a string in a supported format [according to the CSS specification about color formats](https://drafts.csswg.org/css-color/#colorunits).
 
-The `Couleur`-type object thus created stores 10 properties from its color. Each numerical value of these properties is clamped to the [0, 1] interval.
+The `Colore`\-type object thus created stores 10 properties from its color. Each numerical value of these properties is clamped to the \[0, 1\] interval.
 
 *   The `r`, `g` and `b` properties are the red, blue and green values of the color, when it's expressed in RGB format. These values are usually given by a number between 0 and 255 or a percentage.
 *   The `h` property is the hue of the color, when it's expressed in HSL or HWB format. This value is an angle, usually given in degrees (from 0 to 360), gradians (from 0 to 400), radians (from 0 to 2π) or turns (from 0 to 1).
 *   The `s` and `l` properties are the saturation and luminosity values of the color, when it's expressed in HSL format. These values are usually given as percentages.
 *   The `w` and `bk` properties are the whiteness and blackness values of the color, when it's expressed in HWB format. These values are usually given as percentages.
-*   The `a` property is the opacity of the color. This value is usually given in the [0, 1] interval or as a percentage.
+*   The `a` property is the opacity of the color. This value is usually given in the \[0, 1\] interval or as a percentage.
 *   The `name` property is the name of the color, if it's among the [named colors in the CSS spec](https://drafts.csswg.org/css-color/#named-colors). Otherwise, `name == null`.
 
-### Express a color in different formats
+## Express a color in different formats
 
-You can get the string containing the expression of the color in the desired format by using the `hex()`, `rgb()` and `hsl()` methods:
+You can get the string containing the expression of the color in the desired format by using the `hex()`, `rgb()` et `hsl()` methods:
 
     $rouge->hex() == '#ff0000'
     $rouge->rgb() == 'rgb(255, 0, 0)'
@@ -59,23 +59,23 @@ Transparent colors (`a < 1`) are supported too:
     $couleur->hsl() == 'hsl(351, 68%, 34%, 0.3)'
     $couleur->hwb() == 'hwb(351 11% 42% / 0.3)'
 
-The `hex`, `rgb`, `hsl` and `hwb` properties don't display opacity when it's equal to 1\. If you want to display it anyway, you can use the `hexa`, `rgba`, `hsla` and `hwba` properties:
+The `hex`, `rgb`, `hsl` and `hwb` properties don't display opacity when it's equal to 1. If you want to display it anyway, you can use the `hexa`, `rgba`, `hsla` and `hwba` properties:
 
     $rouge->hex() == '#ff0000'
     $rouge->hexa() == '#ff0000ff'
-
+    
     $rouge->rgb() == 'rgb(255, 0, 0)'
     $rouge->rgba() == 'rgba(255, 0, 0, 1)'
-
+    
     $rouge->hsl() == 'hsl(0, 100%, 50%)'
     $rouge->hsla() == 'hsla(0, 100%, 50%, 1)'
-
+    
     $rouge->hwb() == 'hwb(0 0% 0%)'
     $rouge->hwba() == 'hwb(0 0% 0% / 1)'
 
-### Blend two couleurs
+## Blend two couleurs
 
-The static method `blend` from class `Colore` blends two colors: pass it one opaque `Colore`-type object (`a == 1`) and one transparent `Colore`-type object (order doesn't matter), and `blend` will give you the color obtained by overlaying the transparent color over the opaque one:
+The static method `blend` from class `Colore` blends two colors: pass it one opaque `Colore`\-type object (`a == 1`) and one transparent `Colore`\-type object (order doesn't matter), and `blend` will give you the color obtained by overlaying the transparent color over the opaque one:
 
     $transparente = new Couleur('rgba(255, 255, 255, .5)');
     $opaque = new Couleur('rgb(0, 0, 0)');
@@ -83,9 +83,9 @@ The static method `blend` from class `Colore` blends two colors: pass it one opa
 
     $fusione->rgb() == 'rgb(128, 128, 128)'
 
-### Calculate the contrast between two colors
+## Calculate the contrast between two colors
 
-To calculate the contrast between two colors, for example to check if it passes the [WCAG 2.0 guidelines](https://www.w3.org/TR/WCAG20/#visual-audio-contrast-contrast), you can use static method `contrast` :
+To calculate the contrast between two colors, for example to check if it passes the [WCAG 2.0 guidelines](https://www.w3.org/TR/WCAG20/#visual-audio-contrast-contrast), you can use static method `contrast`:
 
     $blanc = new Couleur('white');
     $noir = new Couleur('black');
@@ -102,26 +102,25 @@ The `luminance` method gives the relative luminance of the color, [as defined by
 
     $fond->luminance() == 0.05488967453113127
 
-### Modify a color
+## Modify a color
 
-#### `change`
+`change`
 
-The `change` method can modify any property from a color, and then gives you a new `Colore`-type object whose properties have all been recalculated taking the change into account. For example, to reduce luminosity `l` by 10%:
+The `change` method can modify any property from a color, and then gives you a new `Colore`\-type object whose properties have all been recalculated taking the change into account. For example, to reduce luminosity `l` by 10%:
 
     $nouvelleCouleur = $rouge->change('l', '-10%');
 
     $rouge->hsl() == 'hsl(0, 100%, 50%)'
     $nouvelleCouleur->hsl() == 'hsl(0, 100%, 40%)'
 
-To replace the chosen value instead of adding it (for example, to set luminosity to 35% instead of increasing it by 35%), you can add `{replace: true} as the third parameter:
+To replace the chosen value instead of adding it (for example, to set luminosity to 35% instead of increasing it by 35%), you can add `{replace: true}` as the third parameter:
 
     $nouvelleCouleur = $rouge->change('l', '35%', {replace: true});
 
     $rouge->hsl() == 'hsl(0, 100%, 50%)'
     $nouvelleCouleur->hsl() == 'hsl(0, 100%, 35%)'
 
-
-#### `darken`, `lighten`, `desaturate`, `saturate`
+`darken`, `lighten`, `desaturate`, `saturate`
 
 Multiple functions are available to simplify the use of `change`. For example, to lower luminosity, you can use `darken`:
 
@@ -140,11 +139,11 @@ If you want to lower luminosity by 10% of its current value instead, you can add
 Here is a list of other functions that work exactly like `darken`:
 
 *   `darken`, to decrease luminosity
-*   `lighten`, to increase luminosity
+*   `lighten`, to increase luminosity,
 *   `desaturate`, to decrease saturation
 *   `saturate`, to increase saturation
 
-### Complementary and inverse colors
+## Complementary and inverse colors
 
 The `complement` method computes the complementary color of a color, and the `negative` method computes the inverse color of a color:
 
