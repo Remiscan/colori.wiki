@@ -4,7 +4,7 @@
 
 ## How to use colori.js
 
-You need to download the file [colori.js](/colori/colori.js), then just import it into your JavaScript code like this:
+You need to download the file colori.js, then just import it into your JavaScript code like this:
 
     import Colore from 'colori.js';
 

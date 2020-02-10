@@ -4,7 +4,7 @@
 
 ## How to use colori.php
 
-You need to download the file [colori.php](/colori/colori.php), then just import it into your PHP code like this:
+You need to download the file colori.php, then just import it into your PHP code like this:
 
     require_once 'colori.php';
 
