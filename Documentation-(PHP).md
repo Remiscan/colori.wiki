@@ -6,7 +6,9 @@
 
 You need to download the file colori.php, then just import it into your PHP code like this:
 
-    require_once 'colori.php';
+```php
+require_once 'colori.php';
+```
 
 The `colori.php` file starts with `class Couleur`. You can replace `Couleur` by any other name you want to give to the class. Remember this any time you read `Couleur` on this page.
 
@@ -16,19 +18,23 @@ The `colori.php` file starts with `class Couleur`. You can replace `Couleur` by 
 
 To be able to use colori.php's functions, you need to create a `Couleur`\-type object:
 
-    $rouge = new Couleur('red');
+```php
+$rouge = new Couleur('red');
+```
 
-    $rouge == object(Couleur)[1]
-      public 'r' => float 1
-      public 'g' => float 0
-      public 'b' => float 0
-      public 'h' => float 0
-      public 's' => float 1
-      public 'l' => float 0.5
-      public 'w' => float 0
-      public 'bk' => float 0
-      public 'a' => float 1
-      public 'name' => string 'red'
+```php
+$rouge == object(Couleur)[1]
+  public 'r' => float 1
+  public 'g' => float 0
+  public 'b' => float 0
+  public 'h' => float 0
+  public 's' => float 1
+  public 'l' => float 0.5
+  public 'w' => float 0
+  public 'bk' => float 0
+  public 'a' => float 1
+  public 'name' => string 'red'
+```
 
 The parameter in `new Couleur($parametre)` must be a string in a supported format [according to the CSS specification about color formats](https://drafts.csswg.org/css-color/#colorunits).
 
@@ -45,62 +51,84 @@ The `Colore`\-type object thus created stores 10 properties from its color. Each
 
 You can get the string containing the expression of the color in the desired format by using the `hex()`, `rgb()` et `hsl()` methods:
 
-    $rouge->hex() == '#ff0000'
-    $rouge->rgb() == 'rgb(255, 0, 0)'
-    $rouge->hsl() == 'hsl(0, 100%, 50%)'
-    $rouge->hwb() == 'hwb(0 0% 0%)'
+```php
+$rouge->hex() == '#ff0000'
+$rouge->rgb() == 'rgb(255, 0, 0)'
+$rouge->hsl() == 'hsl(0, 100%, 50%)'
+$rouge->hwb() == 'hwb(0 0% 0%)'
+```
 
 Transparent colors (`a < 1`) are supported too:
 
-    $couleur = new Couleur('rgb(147 28 45 / .3)');
+```php
+$couleur = new Couleur('rgb(147 28 45 / .3)');
+```
 
-    $couleur->hex() == '#931c2d4d'
-    $couleur->rgb() == 'rgb(147, 28, 45, 0.3)'
-    $couleur->hsl() == 'hsl(351, 68%, 34%, 0.3)'
-    $couleur->hwb() == 'hwb(351 11% 42% / 0.3)'
+```php
+$couleur->hex() == '#931c2d4d'
+$couleur->rgb() == 'rgb(147, 28, 45, 0.3)'
+$couleur->hsl() == 'hsl(351, 68%, 34%, 0.3)'
+$couleur->hwb() == 'hwb(351 11% 42% / 0.3)'
+```
 
 The `hex`, `rgb`, `hsl` and `hwb` properties don't display opacity when it's equal to 1. If you want to display it anyway, you can use the `hexa`, `rgba`, `hsla` and `hwba` properties:
 
-    $rouge->hex() == '#ff0000'
-    $rouge->hexa() == '#ff0000ff'
-    
-    $rouge->rgb() == 'rgb(255, 0, 0)'
-    $rouge->rgba() == 'rgba(255, 0, 0, 1)'
-    
-    $rouge->hsl() == 'hsl(0, 100%, 50%)'
-    $rouge->hsla() == 'hsla(0, 100%, 50%, 1)'
-    
-    $rouge->hwb() == 'hwb(0 0% 0%)'
-    $rouge->hwba() == 'hwb(0 0% 0% / 1)'
+```php
+$rouge->hex() == '#ff0000'
+$rouge->hexa() == '#ff0000ff'
+
+$rouge->rgb() == 'rgb(255, 0, 0)'
+$rouge->rgba() == 'rgba(255, 0, 0, 1)'
+
+$rouge->hsl() == 'hsl(0, 100%, 50%)'
+$rouge->hsla() == 'hsla(0, 100%, 50%, 1)'
+
+$rouge->hwb() == 'hwb(0 0% 0%)'
+$rouge->hwba() == 'hwb(0 0% 0% / 1)'
+```
 
 ## Blend two couleurs
 
 The static method `blend` from class `Colore` blends two colors: pass it one opaque `Colore`\-type object (`a == 1`) and one transparent `Colore`\-type object (order doesn't matter), and `blend` will give you the color obtained by overlaying the transparent color over the opaque one:
 
-    $transparente = new Couleur('rgba(255, 255, 255, .5)');
-    $opaque = new Couleur('rgb(0, 0, 0)');
-    $fusion = Couleur::blend($transparente, $opaque);
+```php
+$transparente = new Couleur('rgba(255, 255, 255, .5)');
+$opaque = new Couleur('rgb(0, 0, 0)');
+$fusion = Couleur::blend($transparente, $opaque);
+```
 
-    $fusione->rgb() == 'rgb(128, 128, 128)'
+```php
+$fusione->rgb() == 'rgb(128, 128, 128)'
+```
 
 ## Calculate the contrast between two colors
 
 To calculate the contrast between two colors, for example to check if it passes the [WCAG 2.0 guidelines](https://www.w3.org/TR/WCAG20/#visual-audio-contrast-contrast), you can use static method `contrast`:
 
-    $blanc = new Couleur('white');
-    $noir = new Couleur('black');
+```php
+$blanc = new Couleur('white');
+$noir = new Couleur('black');
+```
 
-    Couleur::contrast($noir, $blanc) == 21
+```php
+Couleur::contrast($noir, $blanc) == 21
+```
 
 The `contrastedText` method tells you if black or white text would have better contast on a colored background:
 
-    $fond = new Couleur('darkred');
+```php
+$fond = new Couleur('darkred');
+```
 
-    $fond->contrastedText() == 'white'
+```php
+$fond->contrastedText() == 'white'
+```
 
 The `luminance` method gives the relative luminance of the color, [as defined by W3C](https://www.w3.org/TR/WCAG20-TECHS/G18.html#G18-procedure) and used in the calculation of contrast:
 
-    $fond->luminance() == 0.05488967453113127
+```php
+$fond->luminance() == 0.05488967453113127
+```
 
 ## Modify a color
 
@@ -108,33 +136,49 @@ The `luminance` method gives the relative luminance of the color, [as defined by
 
 The `change` method can modify any property from a color, and then gives you a new `Colore`\-type object whose properties have all been recalculated taking the change into account. For example, to reduce luminosity `l` by 10%:
 
-    $nouvelleCouleur = $rouge->change('l', '-10%');
+```php
+$nouvelleCouleur = $rouge->change('l', '-10%');
+```
 
-    $rouge->hsl() == 'hsl(0, 100%, 50%)'
-    $nouvelleCouleur->hsl() == 'hsl(0, 100%, 40%)'
+```php
+$rouge->hsl() == 'hsl(0, 100%, 50%)'
+$nouvelleCouleur->hsl() == 'hsl(0, 100%, 40%)'
+```
 
 To replace the chosen value instead of adding it (for example, to set luminosity to 35% instead of increasing it by 35%), you can add `{replace: true}` as the third parameter:
 
-    $nouvelleCouleur = $rouge->change('l', '35%', {replace: true});
+```php
+$nouvelleCouleur = $rouge->change('l', '35%', {replace: true});
+```
 
-    $rouge->hsl() == 'hsl(0, 100%, 50%)'
-    $nouvelleCouleur->hsl() == 'hsl(0, 100%, 35%)'
+```php
+$rouge->hsl() == 'hsl(0, 100%, 50%)'
+$nouvelleCouleur->hsl() == 'hsl(0, 100%, 35%)'
+```
 
 `darken`, `lighten`, `desaturate`, `saturate`
 
 Multiple functions are available to simplify the use of `change`. For example, to lower luminosity, you can use `darken`:
 
-    $nouvelleCouleur = $rouge->darken('10%');
+```php
+$nouvelleCouleur = $rouge->darken('10%');
+```
 
-    $rouge->hsl() == 'hsl(0, 100%, 50%)'
-    $nouvelleCouleur->hsl() == 'hsl(0, 100%, 40%)'
+```php
+$rouge->hsl() == 'hsl(0, 100%, 50%)'
+$nouvelleCouleur->hsl() == 'hsl(0, 100%, 40%)'
+```
 
 If you want to lower luminosity by 10% of its current value instead, you can add the option `{scale: true}`:
 
-    $nouvelleCouleur = $rouge->darken('10%', {scale: true});
+```php
+$nouvelleCouleur = $rouge->darken('10%', {scale: true});
+```
 
-    $rouge->hsl() == 'hsl(0, 100%, 50%)'
-    $nouvelleCouleur->hsl() == 'hsl(0, 100%, 45%)'
+```php
+$rouge->hsl() == 'hsl(0, 100%, 50%)'
+$nouvelleCouleur->hsl() == 'hsl(0, 100%, 45%)'
+```
 
 Here is a list of other functions that work exactly like `darken`:
 
@@ -147,10 +191,14 @@ Here is a list of other functions that work exactly like `darken`:
 
 The `complement` method computes the complementary color of a color, and the `negative` method computes the inverse color of a color:
 
-    $rose = new Couleur('pink');
-    $complementaire = $rose->complement();
-    $negative = $rose->negative();
+```php
+$rose = new Couleur('pink');
+$complementaire = $rose->complement();
+$negative = $rose->negative();
+```
 
-    $rose->rgb() == 'rgb(255, 192, 203)'
-    $complementare->rgb() == 'rgb(194, 255, 245)'
-    $negative->rgb() == 'rgb(0, 63, 52)'
+```php
+$rose->rgb() == 'rgb(255, 192, 203)'
+$complementare->rgb() == 'rgb(194, 255, 245)'
+$negative->rgb() == 'rgb(0, 63, 52)'
+```
