@@ -155,6 +155,30 @@ rosso.hsl == 'hsl(0, 100%, 50%)'
 nuovoColore.hsl == 'hsl(0, 100%, 35%)'
 ```
 
+`replace`, `scale`
+
+The `replace` method is identical to the `change` method with option `{replace: true}` :
+
+```javascript
+const nuovoColore = rosso.replace('l', '20%');
+```
+
+```javascript
+rosso.hsl == 'hsl(0, 100%, 50%)'
+nuovoColore.hsl == 'hsl(0, 100%, 20%)'
+```
+
+The `scale` method replaces the given property by a percentage of its initial value. In other words, it multiplies the value by the given percentage :
+
+```javascript
+const nuovoColore = rosso.scale('l', '20%');
+```
+
+```javascript
+rosso.hsl == 'hsl(0, 100%, 50%)'
+nuovoColore.hsl == 'hsl(0, 100%, 10%)'
+```
+
 `darken`, `lighten`, `desaturate`, `saturate`
 
 Multiple functions are available to simplify the use of `change`. For example, to lower luminosity, you can use `darken`:
@@ -185,6 +209,19 @@ Here is a list of other functions that work exactly like `darken`:
 *   `lighten`, to increase luminosity,
 *   `desaturate`, to decrease saturation
 *   `saturate`, to increase saturation
+
+`greyscale`
+
+The `greyscale` method returns a grey color with the same luminosity as the initial color. It is equivalent to `desaturate('100%')` :
+
+```javascript
+const nuovoColore = rosso.greyscale();
+```
+
+```javascript
+rosso.hsl == 'hsl(0, 100%, 50%)'
+nuovoColore.hsl == 'hsl(0, 0%, 50%)'
+```
 
 ## Complementary and inverse colors
 
