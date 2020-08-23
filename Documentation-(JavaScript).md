@@ -107,7 +107,7 @@ rosso.lcha == 'lch(54% 107 41 / 1)'
 
 ## Modify a color
 
-`change`
+### `change`
 
 The `change` method can modify any property from a color, and then gives you a new `Colore`\-type object whose properties have all been recalculated taking the change into account. For example, to reduce luminosity `l` by 10%:
 
@@ -131,7 +131,9 @@ rosso.hsl == 'hsl(0, 100%, 50%)'
 nuovoColore.hsl == 'hsl(0, 100%, 35%)'
 ```
 
-`replace`, `scale`
+* * *
+
+### `replace`, `scale`
 
 The `replace` method is identical to the `change` method with option `{replace: true}` :
 
@@ -155,7 +157,9 @@ rosso.hsl == 'hsl(0, 100%, 50%)'
 nuovoColore.hsl == 'hsl(0, 100%, 10%)'
 ```
 
-`darken`, `lighten`, `desaturate`, `saturate`
+* * *
+
+### `darken`, `lighten`, `desaturate`, `saturate`
 
 Multiple functions are available to simplify the use of `change`. For example, to lower luminosity by 10% relative to its current value, you can use `darken`:
 
@@ -186,7 +190,9 @@ Here is a list of other functions that work exactly like `darken`:
 *   `desaturate`, to decrease saturation
 *   `saturate`, to increase saturation
 
-`greyscale` / `grayscale`
+* * *
+
+### `greyscale` / `grayscale`
 
 The `greyscale` (or `grayscale`) method returns a grey color with the same luminosity as the initial color. It is equivalent to `desaturate('100%')` :
 
@@ -199,7 +205,9 @@ rosso.hsl == 'hsl(0, 100%, 50%)'
 nuovoColore.hsl == 'hsl(0, 0%, 50%)'
 ```
 
-`complement`, `negative` / `invert`
+* * *
+
+### `complement`, `negative` / `invert`
 
 The `complement` (or `invert`) method computes the complementary color of a color, and the `negative` method computes the inverse color of a color:
 
@@ -215,7 +223,9 @@ complementare.rgb == 'rgb(194, 255, 245)'
 negativo.rgb == 'rgb(0, 63, 52)'
 ```
 
-`blend`
+* * *
+
+### `blend`
 
 The static method `blend` from class `Colore` blends two colors: pass it one opaque `Colore`\-type object (`a == 1`) and one transparent `Colore`\-type object (order doesn't matter), and `blend` will give you the color obtained by overlaying the transparent color over the opaque one:
 
@@ -243,7 +253,7 @@ The non-static method can take a second optional argument, used as the opacity o
 
 ## Compare two colors
 
-`contrast`
+### `contrast`
 
 To calculate the contrast between two colors, for example to check if it passes the [WCAG 2.0 guidelines](https://www.w3.org/TR/WCAG20/#visual-audio-contrast-contrast), you can use static method `contrast`:
 
