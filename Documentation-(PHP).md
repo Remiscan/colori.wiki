@@ -12,8 +12,6 @@
 > * [Compare two colors](#compare-two-colors)
 >     * [contrast](#contrast)
 
-* * *
-
 **colori.php** is a PHP library to convert a color into its different CSS-supported formats (RGB, HSL, HWB), and to manipulate colors with some useful functions (blend two colors, calculate their contrast, etc.).
 
 (Note: _**colori**_ means _**colors**_ in Italian. The singular is _**colore**_.)
