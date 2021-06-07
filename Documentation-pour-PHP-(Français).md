@@ -778,21 +778,21 @@ Colore::same('rgb(0, 0, 255)', 'rgb(0, 0, 254)') == true
 
 ## ```gradient```
 
-La méthode statique ```gradient``` génère un dégradé entre deux couleurs qui évite la zone grise (voir [cet article](https://css-tricks.com/the-gray-dead-zone-of-gradients/)).
+La méthode statique ```gradient``` génère un dégradé entre deux couleurs qui évite de passer par une zone désaturée (voir [cet article](https://css-tricks.com/the-gray-dead-zone-of-gradients/)).
 
 ### Comment l'utiliser :
 
 ```php
-$result = Colore::gradient($from, $to, $steps);
+$result = Colore::gradient($start, $end, $steps);
 ```
 
 **Elle prend comme arguments** :
 
-- ```$from``` et ```$to``` : deux objets de type ```Colore``` ou chaînes de caractères dans un format compatible avec ```new Colore()```.
+- ```$start``` et ```$end``` : deux objets de type ```Colore``` ou chaînes de caractères dans un format compatible avec ```new Colore()```.
 
-- ```$steps``` (défaut = ```5```) : le nombre d'étapes - c'est-à-dire le nombre de couleurs qui seront calculées - pour passer de ```$from``` à ```$to```. Plus ce nombre est élevé, plus le dégradé sera fluide et évitera la zone grise.
+- ```$steps``` (défaut = ```5```) : le nombre d'étapes - c'est-à-dire le nombre de couleurs qui seront calculées - pour passer de ```$start``` à ```$end```. Plus ce nombre est élevé, plus le dégradé sera fluide et évitera la zone grise.
 
-**Elle renvoie** un ```Array``` de longueur ```$steps + 1``` d'objets de type ```Colore```, de la forme ```[$from, $color2, $color3, ..., $to]```.
+**Elle renvoie** un ```Array``` de longueur ```$steps + 1``` d'objets de type ```Colore```, de la forme ```[$start, $color2, $color3, ..., $end]```.
 
 ### Exemple :
 

@@ -814,26 +814,26 @@ Colore.same('rgb(0, 0, 255)', 'rgb(0, 0, 254)') == true
 
 ## ```gradient```
 
-The static method ```gradient``` generates a gradient between two colors that avoids the grey zone (see [this article](https://css-tricks.com/the-gray-dead-zone-of-gradients/)).
+The static method ```gradient``` generates a gradient between two colors that avoids going through a desaturated zone (see [this article](https://css-tricks.com/the-gray-dead-zone-of-gradients/)).
 
 ### How to use:
 
 ```javascript
-const result = Colore.gradient(from, to, steps);
+const result = Colore.gradient(start, end, steps);
 ```
 
 **It takes these arguments**:
 
-- ```from``` and ```to```: two ```Colore```-class objects or strings in a format compatible with ```new Colore()```.
+- ```start``` and ```end```: two ```Colore```-class objects or strings in a format compatible with ```new Colore()```.
 
-- ```steps``` (default = ```5```): the number of steps – meaning the number of calculated colors – to go from ```from``` to ```to```. The higher this number, the smoother the gradient and the more it avoids the grey zone.
+- ```steps``` (default = ```5```): the number of steps – meaning the number of calculated colors – to go from ```start``` to ```end```. The higher this number, the smoother the gradient and the more it avoids the grey zone.
 
-**It returns** an ```Array``` of length ```steps + 1``` containing ```Colore```-class objects: ```[from, color2, color3, ..., to]```.
+**It returns** an ```Array``` of length ```steps + 1``` containing ```Colore```-class objects: ```[start, color2, color3, ..., end]```.
 
 >```gradient``` can also be used as a non-static method applied to a ```Colore```-class object:
 >
 >```javascript
->const result = from.gradient(to, steps);
+>const result = start.gradient(end, steps);
 >```
 
 ### Example:
