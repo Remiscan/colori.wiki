@@ -655,7 +655,7 @@ const result = color.contrastedText();
 
 **Elle ne prend aucun argument**.
 
-**Elle renvoie** la chaîne de caractère ```'white'``` ou ```'black'```.
+**Elle renvoie** la chaîne de caractères ```'white'``` ou ```'black'```.
 
 ### Exemples :
 
