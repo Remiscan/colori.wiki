@@ -2,10 +2,10 @@ Welcome to the colori wiki! Check the documentation to learn more about how to u
 
 ## Documentation (English):
 
-[[Documentation for JavaScript (English)]]
-[[Documentation for PHP (English)]]
+- [[Documentation for JavaScript (English)]]
+- [[Documentation for PHP (English)]]
 
 ## Documentation (français) :
 
-[[Documentation pour JavaScript (Français)]]
-[[Documentation pour PHP (Français)]]
+- [[Documentation pour JavaScript (Français)]]
+- [[Documentation pour PHP (Français)]]
