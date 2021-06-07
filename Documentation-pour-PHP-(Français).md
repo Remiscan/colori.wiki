@@ -71,12 +71,12 @@ Le paramètre à fournir en entrée de ```new Colore(parametre)``` doit être un
 Créons les objets ```$rosso```, représentant la couleur rouge, et ```$rossoTrasparente```, représentant la couleur rouge d'opacité 0.6, à partir de leurs expressions dans les différents formats reconnus par CSS.
 
 ```php
-// Crée la couleur à partir de son nom :
+// Crée la couleur à partir de son nom
 $rosso = new Colore('red');
 ```
 
 ```php
-// Crée la couleur à partir de son expression au format hexadécimal :
+// Crée la couleur à partir de son expression au format hexadécimal
 $rosso = new Colore('#FF0000');
 $rossoTrasparente = new Colore('#FF000099');
 // ou
@@ -85,7 +85,7 @@ $rossoTrasparente = new Colore('#F009');
 ```
 
 ```php
-// Crée la couleur à partir de son expression au format RGB :
+// Crée la couleur à partir de son expression au format RGB
 $rosso = new Colore('rgb(255, 0, 0)');
 $rossoTrasparente = new Colore('rgb(255, 0, 0, 0.6)');
 // ou
@@ -96,7 +96,7 @@ $rossoTrasparente = new Colore('rgb(255 0 0 / 0.6)');
 > Vous pouvez remplacer ```rgb``` par ```rgba```, cela aura le même effet.
 
 ```php
-// Crée la couleur à partir de son expression au format HSL :
+// Crée la couleur à partir de son expression au format HSL
 $rosso = new Colore('hsl(0, 100%, 50%)');
 $rossoTrasparente = new Colore('hsl(0, 100%, 50%, 0.6)');
 // ou
@@ -107,19 +107,19 @@ $rossoTrasparente = new Colore('hsl(0 100% 50% / 0.6)');
 > Vous pouvez remplacer ```hsl``` par ```hsla```, cela aura le même effet.
 
 ```php
-// Crée la couleur à partir de son expression au format HWB :
+// Crée la couleur à partir de son expression au format HWB
 $rosso = new Colore('hwb(0 0% 0%)');
 $rossoTrasparente = new Colore('hwb(0 0% 0% / 0.6)');
 ```
 
 ```php
-// Crée la couleur à partir de son expression au format LAB :
+// Crée la couleur à partir de son expression au format LAB
 $rosso = new Colore('lab(54% 81 70)');
 $rossoTrasparente = new Colore('lab(54% 81 70 / 0.6)');
 ```
 
 ```php
-// Crée la couleur à partie de son expression au format LCH :
+// Crée la couleur à partie de son expression au format LCH
 $rosso = new Colore('lch(54% 107 41)');
 $rossoTrasparente = new Colore('lch(54% 107 41 / 0.6)');
 ```
@@ -489,7 +489,7 @@ $result = Colore::blend($color1, $color2, $color3, ...);
 ### Exemples :
 
 ```php
-// Prenons du rouge et superposons du bleu avec opacité 0.5 par-dessus
+// Prenons du rouge et superposons du bleu avec opacité 0.5
 $bluTrasparente = (new Colore('blue'))->replace('a', .5);
 $result = Colore::blend('red', $bluTrasparente);
 
@@ -497,7 +497,8 @@ $result = Colore::blend('red', $bluTrasparente);
 $result->name() == 'purple' 
 ```
 ```php
-// Superposons toujours du rouge et du bleu, mais ajoutons-y du vert avec opacité 0.4
+// Superposons toujours du rouge et du bleu, mais ajoutons-y du vert
+// avec opacité 0.4
 $verdeTrasparente = (new Colore('green'))->replace('a', .4);
 $result = Colore::blend('red', $bluTrasparente, $verdeTrasparente);
 
@@ -534,7 +535,9 @@ $result = Colore::unblend($color1, $color2, $color3, ...);
 ### Exemple :
 
 ```php
-// Avec blend, nous avons vu que fusionner du rouge et du bleu transparent donnait du violet. En toute logique, retirer le bleu transparent du violet devrait donc nous donner du rouge à nouveau.
+// Avec blend, nous avons vu que fusionner du rouge et du bleu transparent
+// donnait du violet. En toute logique, retirer le bleu transparent du violet
+// devrait donc nous donner du rouge à nouveau.
 $bluTrasparente = (new Colore('blue'))->replace('a', .5);
 $result = Colore::unblend('purple', $bluTrasparente);
 
@@ -573,7 +576,8 @@ $overlay = Colore::whatToBlend($background, $result, $alpha, $alphaStep);
 ### Exemples :
 
 ```php
-// whatToBlend donne la liste des couleurs qui peuvent être superposées au rouge pour obtenir du violet :
+// whatToBlend donne la liste des couleurs qui peuvent être
+// superposées au rouge pour obtenir du violet :
 $result = Colore::whatToBlend('red', 'purple');
 array_map($result, fn($c) => $c->rgb()) == [
   'rgb(0, 0, 255, 0.5)',
@@ -585,7 +589,9 @@ array_map($result, fn($c) => $c->rgb()) == [
 ];
 ```
 ```php
-// Si on précise qu'on veut une solution d'opacité 0.5, on obtient bien du bleu d'opacité 0.5. C'est bien la valeur de bluTrasparente dans les exemples de blend et unblend !
+// Si on précise qu'on veut une solution d'opacité 0.5, on obtient
+// bien du bleu d'opacité 0.5. C'est bien la valeur de bluTrasparente
+// dans les exemples de blend et unblend !
 $result = Colore::whatToBlend('red', 'purple', 0.5);
 $result->rgb() == 'rgb(0, 0, 255, 0.5)'
 ```
@@ -636,12 +642,14 @@ $result = $color->contrastedText();
 ### Exemples :
 
 ```php
-// Sur une surface bleue ciel, le texte noir est plus lisible que le texte blanc
+// Sur une surface bleue ciel, le texte noir
+// est plus lisible que le texte blanc
 $bluCielo = new Colore('skyblue');
 $bluCielo->contrastedText() == 'black'
 ```
 ```php
-// Sur une surface bleue foncé, le texte blanc est plus lisible que le texte noir
+// Sur une surface bleue foncé, le texte blanc
+// est plus lisible que le texte noir
 $bluScuro = new Colore('darkblue');
 $bluScuro->contrastedText() == 'white'
 ```
@@ -684,15 +692,20 @@ $result = $color->improveContrast($referenceColor, $desiredContrast, $step, $opt
 ### Exemple :
 
 ```php
-// Prenons l'exemple d'un fond bleu clair, sur lequel on veut placer du texte bleu ciel.
+// Prenons l'exemple d'un fond bleu clair, sur lequel
+// on veut placer du texte bleu ciel.
 $bluChiaro = new Couleur('lightblue');
 $bluCielo = new Couleur('skyblue');
 Colore::contrast($bluChiaro, $bluCielo) == 1.1396
 
-// Le contraste entre les couleurs bleu ciel et bleu clair est trop faible pour être bien lisible. Le WCAG recommande un contraste d'au moins 4.5. Modifions la couleur bleu ciel pour atteindre cette valeur.
+// Le contraste entre les couleurs bleu ciel et bleu clair
+// est trop faible pour être bien lisible. Le WCAG recommande
+// un contraste d'au moins 4.5. Modifions la couleur bleu ciel
+// pour atteindre cette valeur.
 $nuovoBlue = $bluCielo->improveContrast($bluChiaro, 4.5);
 
-// On peut voir que le nouveau bleu est beaucoup plus sombre que le bleu ciel dont on est parti.
+// On peut voir que le nouveau bleu est beaucoup plus
+// sombre que le bleu ciel dont on est parti.
 $bluCielo->hsl() == 'hsl(197, 71%, 73%)'
 $nuovoBlu->hsl() == 'hsl(193, 100%, 24%)'
 
@@ -733,7 +746,8 @@ Colore::distance('red', 'red') == 0
 Colore::distance('red', 'blue') == 1.3467999999999998
 ```
 ```php
-// Malgré des valeurs très différentes de H et S, les deux couleurs sont du noir
+// Malgré des valeurs très différentes de H et S,
+// les deux couleurs sont du noir
 Colore::distance('hsl(200, 50%, 0%)', 'hsl(50, 35%, 0%)') == 0
 ```
 
@@ -766,11 +780,13 @@ Colore::same('red', 'red') == true
 Colore::same('red', 'blue') == false
 ```
 ```php
-// Malgré des valeurs très différentes de H et S, les deux couleurs sont du noir
+// Malgré des valeurs très différentes de H et S,
+// les deux couleurs sont du noir
 Colore::same('hsl(200, 50%, 0%)', 'hsl(50, 35%, 0%)') == true
 ```
 ```php
-// Les deux couleurs sont tellement proches qu'elles sont considérées identiques
+// Les deux couleurs sont tellement proches
+// qu'elles sont considérées identiques
 Colore::same('rgb(0, 0, 255)', 'rgb(0, 0, 254)') == true
 ```
 

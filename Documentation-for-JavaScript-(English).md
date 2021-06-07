@@ -457,12 +457,12 @@ const result = color.negative();
 ### Examples:
 
 ```javascript
-// La couleur négative du blanc est le noir
+// The negative color of white is black
 const bianco = new Colore('white');
 bianco.negative().name == 'black'
 ```
 ```javascript
-// La couleur négative du rouge est le cyan
+// The negative color of red is cyan / aqua
 const rosso = new Colore('red');
 rosso.negative().name == 'aqua'
 ```
@@ -504,7 +504,8 @@ const result = Colore.blend('red', bluTrasparente);
 result.name == 'purple' 
 ```
 ```javascript
-// Let's blend some red and blue again, but let's also add some green with opacity 0.4
+// Let's blend some red and blue again, but let's
+// also add some green with opacity 0.4
 const verdeTrasparente = (new Colore('green')).replace('a', .4);
 const result = Colore.blend('red', bluTrasparente, verdeTrasparente);
 
@@ -547,7 +548,9 @@ const result = Colore.unblend(color1, color2, color3, ...);
 ### Example:
 
 ```javascript
-// With blend, we saw that blending red and transparent blue made purple. So we would expect that unblending that same transparent blue from purple would make red again.
+// With blend, we saw that blending red and transparent blue
+// made purple. So we would expect that unblending that same
+// transparent blue from purple would make red again.
 const bluTrasparente = (new Colore('blue')).replace('a', .5);
 
 // It works!
@@ -591,7 +594,8 @@ const overlay = Colore.whatToBlend(background, result, alpha, alphaStep);
 ### Examples:
 
 ```javascript
-// whatToBlend returns the list of colors that can be blended with red to make purple:
+// whatToBlend returns the list of colors that can be
+// blended with red to make purple:
 const result = Colore.whatToBlend('red', 'purple');
 result.map(c => c.rgb) == [
   'rgb(0, 0, 255, 0.5'),
@@ -603,7 +607,9 @@ result.map(c => c.rgb) == [
 ];
 ```
 ```javascript
-// If we ask for a solution with opacity 0.5, it returns blue with opacity 0.5. That's the actual value bluTrasparente had in the blend and unblend examples!
+// If we ask for a solution with opacity 0.5, it returns
+// blue with opacity 0.5. That's the actual value
+// bluTrasparente had in the blend and unblend examples!
 const result = Colore.whatToBlend('red', 'purple', 0.5);
 result.rgb == 'rgb(0, 0, 255, 0.5)'
 ```
@@ -660,12 +666,14 @@ const result = color.contrastedText();
 ### Examples:
 
 ```javascript
-// On a sky blue surface, black text is more readable than white text
+// On a sky blue surface, black text is
+// more readable than white text
 const bluCielo = new Colore('skyblue');
 bluCielo.contrastedText() == 'black'
 ```
 ```javascript
-// On a dark blue surface, white text is more readable than black text
+// On a dark blue surface, white text is
+// more readable than black text
 const bluScuro = new Colore('darkblue');
 bluScuro.contrastedText() == 'white'
 ```
@@ -708,12 +716,16 @@ const result = color.improveContrast(referenceColor, desiredContrast, step, opti
 ### Example:
 
 ```javascript
-// Let's take the example of a light blue background, over which we want to display some sky blue text.
+// Let's take the example of a light blue background,
+// over which we want to display some sky blue text.
 const bluChiaro = new Couleur('lightblue');
 const bluCielo = new Couleur('skyblue');
 Colore.contrast(bluChiaro, bluCielo) == 1.1396
 
-// The contrast between sky blue and light blue is too low for the text to be readable. WCAG recommands a contrast of at least 4.5. Let's change the sky blue color to reach that value.
+// The contrast between sky blue and light blue is
+// too low for the text to be readable. WCAG recommends
+// a contrast of at least 4.5. Let's change the sky blue
+// color to reach that value.
 const nuovoBlue = bluCielo.improveContrast(bluChiaro, 4.5);
 
 // The new blue is darker than the sky blue we started with.
@@ -806,7 +818,8 @@ Colore.same('red', 'blue') == false
 Colore.same('hsl(200, 50%, 0%)', 'hsl(50, 35%, 0%)') == true
 ```
 ```javascript
-// These two colors are so close that they're considered identical
+// These two colors are so close that
+// they're considered identical
 Colore.same('rgb(0, 0, 255)', 'rgb(0, 0, 254)') == true 
 ```
 

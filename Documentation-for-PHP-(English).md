@@ -456,12 +456,12 @@ $result = $color->negative();
 ### Exemples :
 
 ```php
-// La couleur négative du blanc est le noir
+// The negative color of white is black
 $bianco = new Colore('white');
 $bianco->negative()->name() == 'black'
 ```
 ```php
-// La couleur négative du rouge est le cyan
+// The negative color of red is cyan / aqua
 $rosso = new Colore('red');
 $rosso->negative()->name() == 'aqua'
 ```
@@ -497,7 +497,8 @@ $result = Colore::blend('red', $bluTrasparente);
 $result->name() == 'purple' 
 ```
 ```php
-// Let's blend some red and blue again, but let's also add some green with opacity 0.4
+// Let's blend some red and blue again, but let's
+// also add some green with opacity 0.4
 $verdeTrasparente = (new Colore('green'))->replace('a', .4);
 $result = Colore::blend('red', $bluTrasparente, $verdeTrasparente);
 
@@ -534,7 +535,9 @@ $result = Colore::unblend($color1, $color2, $color3, ...);
 ### Example:
 
 ```php
-// With blend, we saw that blending red and transparent blue made purple. So we would expect that unblending that same transparent blue from purple would make red again.
+// With blend, we saw that blending red and transparent blue
+// made purple. So we would expect that unblending that same
+// transparent blue from purple would make red again.
 $bluTrasparente = (new Colore('blue'))->replace('a', .5);
 $result = Colore::unblend('purple', $bluTrasparente);
 
@@ -573,7 +576,8 @@ $overlay = Colore::whatToBlend($background, $result, $alpha, $alphaStep);
 ### Exemples :
 
 ```php
-// whatToBlend returns the list of colors that can be blended with red to make purple:
+// whatToBlend returns the list of colors that can be
+// blended with red to make purple:
 $result = Colore::whatToBlend('red', 'purple');
 array_map($result, fn($c) => $c->rgb()) == [
   'rgb(0, 0, 255, 0.5)',
@@ -585,7 +589,9 @@ array_map($result, fn($c) => $c->rgb()) == [
 ];
 ```
 ```php
-// If we ask for a solution with opacity 0.5, it returns blue with opacity 0.5. That's the actual value bluTrasparente had in the blend and unblend examples!
+// If we ask for a solution with opacity 0.5, it returns
+// blue with opacity 0.5. That's the actual value
+// bluTrasparente had in the blend and unblend examples!
 $result = Colore::whatToBlend('red', 'purple', 0.5);
 $result->rgb() == 'rgb(0, 0, 255, 0.5)'
 ```
@@ -636,12 +642,14 @@ $result = $color->contrastedText();
 ### Exemples :
 
 ```php
-// On a sky blue surface, black text is more readable than white text
+// On a sky blue surface, black text is
+// more readable than white text
 $bluCielo = new Colore('skyblue');
 $bluCielo->contrastedText() == 'black'
 ```
 ```php
-// On a dark blue surface, white text is more readable than black text
+// On a dark blue surface, white text is
+// more readable than black text
 $bluScuro = new Colore('darkblue');
 $bluScuro->contrastedText() == 'white'
 ```
@@ -684,12 +692,16 @@ $result = $color->improveContrast($referenceColor, $desiredContrast, $step, $opt
 ### Example:
 
 ```php
-// Let's take the example of a light blue background, over which we want to display some sky blue text.
+// Let's take the example of a light blue background,
+// over which we want to display some sky blue text.
 $bluChiaro = new Couleur('lightblue');
 $bluCielo = new Couleur('skyblue');
 Colore::contrast($bluChiaro, $bluCielo) == 1.1396
 
-// The contrast between sky blue and light blue is too low for the text to be readable. WCAG recommands a contrast of at least 4.5. Let's change the sky blue color to reach that value.
+// The contrast between sky blue and light blue is
+// too low for the text to be readable. WCAG recommends
+// a contrast of at least 4.5. Let's change the sky blue
+// color to reach that value.
 $nuovoBlue = $bluCielo->improveContrast($bluChiaro, 4.5);
 
 // The new blue is darker than the sky blue we started with.
@@ -770,7 +782,8 @@ Colore::same('red', 'blue') == false
 Colore::same('hsl(200, 50%, 0%)', 'hsl(50, 35%, 0%)') == true
 ```
 ```php
-// These two colors are so close that they're considered identical
+// These two colors are so close that
+// they're considered identical
 Colore::same('rgb(0, 0, 255)', 'rgb(0, 0, 254)') == true
 ```
 
