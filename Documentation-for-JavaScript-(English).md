@@ -841,7 +841,7 @@ const result = Colore.gradient(start, end, steps, format);
 
 - ```steps``` (default = ```5```): the number of steps – meaning the number of calculated colors – to go from ```start``` to ```end```. The higher this number, the smoother the gradient and the more it avoids the desaturated zone.
 
-- ```format``` (default = ```lch```): the name of the format whose properties will be used to compute the gradient.
+- ```format``` (default = ```'lch'```): a string containing the name of the format whose properties will be used to compute the gradient. The supported values are ```'rgb'```, ```'hsl'```, ```'hwb'```, ```'lab'``` and ```'lch'```.
 
 **It returns** an ```Array``` of length ```steps + 1``` containing ```Colore```-class objects: ```[start, color2, color3, ..., end]```.
 

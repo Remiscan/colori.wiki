@@ -844,7 +844,7 @@ const result = Colore.gradient(start, end, steps, format);
 
 - ```steps``` (défaut = ```5```) : le nombre d'étapes - c'est-à-dire le nombre de couleurs qui seront calculées - pour passer de ```start``` à ```end```. Plus ce nombre est élevé, plus le dégradé sera fluide et évitera la zone désaturée.
 
-- ```format``` (défaut = ```lch```) : le nom du format dont les propriétés seront utilisées pour calculer le dégradé.
+- ```format``` (défaut = ```'lch'```) : une chaîne de caractères contenant le nom du format dont les propriétés seront utilisées pour calculer le dégradé. Les valeurs supportées sont ```'rgb'```, ```'hsl'```, ```'hwb'```, ```'lab'``` et ```'lch'```.
 
 **Elle renvoie** un ```Array``` de longueur ```steps + 1``` d'objets de type ```Colore```, de la forme ```[start, color2, color3, ..., end]```.
 
