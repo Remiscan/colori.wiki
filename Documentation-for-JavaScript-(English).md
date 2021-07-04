@@ -832,31 +832,44 @@ The static method ```gradient``` generates a gradient between two colors that av
 ### How to use:
 
 ```javascript
-const result = Colore.gradient(start, end, steps);
+const result = Colore.gradient(start, end, steps, format);
 ```
 
 **It takes these arguments**:
 
 - ```start``` and ```end```: two ```Colore```-class objects or strings in a format compatible with ```new Colore()```.
 
-- ```steps``` (default = ```5```): the number of steps – meaning the number of calculated colors – to go from ```start``` to ```end```. The higher this number, the smoother the gradient and the more it avoids the grey zone.
+- ```steps``` (default = ```5```): the number of steps – meaning the number of calculated colors – to go from ```start``` to ```end```. The higher this number, the smoother the gradient and the more it avoids the desaturated zone.
+
+- ```format``` (default = ```lch```): the name of the format whose properties will be used to compute the gradient.
 
 **It returns** an ```Array``` of length ```steps + 1``` containing ```Colore```-class objects: ```[start, color2, color3, ..., end]```.
 
 >```gradient``` can also be used as a non-static method applied to a ```Colore```-class object:
 >
 >```javascript
->const result = start.gradient(end, steps);
+>const result = start.gradient(end, steps, format);
 >```
 
 ### Example:
 
 ```javascript
-const colori = Colore.gradient('indigo', 'orange');
+const colori = Colore.gradient('orchid', 'palegreen');
 
-// To use this gradient in CSS, let's use the calculated colors in the linear-gradient CSS function:
+// To use this gradient in CSS, let's use the calculated colors in the linear-gradient CSS function
 const gradiente = `linear-gradient(to right, ${colori.map(c => c.name || c.rgb).join(', ')})`;
 
 // By using this as a background-image in CSS, the gradient would be displayed
-gradiente == 'linear-gradient(to right, indigo, rgb(137, 0, 116), rgb(192, 0, 105), rgb(238, 42, 80), rgb(255, 109, 52), orange)' 
+gradiente == 'linear-gradient(to right, orchid, rgb(255, 122, 167), rgb(255, 153, 134), rgb(253, 182, 89), rgb(210, 220, 98), palegreen)'
+```
+
+```javascript
+// Let's compute a gradient between the same colors, but using the HSL format
+const colori = Colore.gradient('orchid', 'palegreen', 5, 'hsl');
+
+// To use this gradient in CSS, let's use the calculated colors in the linear-gradient CSS function
+const gradiente = `linear-gradient(to right, ${colori.map(c => c.name || c.rgb).join(', ')})`;
+
+// By using this as a background-image in CSS, the gradient would be displayed
+gradiente == 'linear-gradient(to right, orchid, rgb(227, 118, 158), darksalmon, rgb(241, 221, 133), rgb(204, 246, 142), palegreen)' 
 ```

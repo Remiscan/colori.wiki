@@ -799,25 +799,38 @@ La méthode statique ```gradient``` génère un dégradé entre deux couleurs qu
 ### Comment l'utiliser :
 
 ```php
-$result = Colore::gradient($start, $end, $steps);
+$result = Colore::gradient($start, $end, $steps, $format);
 ```
 
 **Elle prend comme arguments** :
 
 - ```$start``` et ```$end``` : deux objets de type ```Colore``` ou chaînes de caractères dans un format compatible avec ```new Colore()```.
 
-- ```$steps``` (défaut = ```5```) : le nombre d'étapes - c'est-à-dire le nombre de couleurs qui seront calculées - pour passer de ```$start``` à ```$end```. Plus ce nombre est élevé, plus le dégradé sera fluide et évitera la zone grise.
+- ```$steps``` (défaut = ```5```) : le nombre d'étapes - c'est-à-dire le nombre de couleurs qui seront calculées - pour passer de ```$start``` à ```$end```. Plus ce nombre est élevé, plus le dégradé sera fluide et évitera la zone désaturée.
+
+- ```$format``` (défaut = ```lch```) : le nom du format dont les propriétés seront utilisées pour calculer le dégradé.
 
 **Elle renvoie** un ```Array``` de longueur ```$steps + 1``` d'objets de type ```Colore```, de la forme ```[$start, $color2, $color3, ..., $end]```.
 
 ### Exemple :
 
 ```php
-$colori = Colore::gradient('indigo', 'orange');
+$colori = Colore::gradient('orchid', 'palegreen');
 
-// Pour utiliser le dégradé en CSS, plaçons les couleurs dans la syntaxe de dégradé CSS :
-$gradiente = `linear-gradient(to right, ${colori.map(c => c->name() || c->rgb()).join(', ')})`;
+// Pour utiliser le dégradé en CSS, plaçons les couleurs dans la syntaxe de dégradé CSS
+$gradiente = 'linear-gradient(to right, ' . implode(', ', array_map(function($c) { return $c->name() ?? $c->rgb() })) . ')';
 
 // En plaçant ceci comme valeur de background-image en CSS, le dégradé serait affiché
-$$gradiente == 'linear-gradient(to right, indigo, rgb(137, 0, 116), rgb(192, 0, 105), rgb(238, 42, 80), rgb(255, 109, 52), orange)'
+$$gradiente == 'linear-gradient(to right, orchid, rgb(255, 122, 167), rgb(255, 153, 134), rgb(253, 182, 89), rgb(210, 220, 98), palegreen)'
+```
+
+```php
+// Calculons un dégradé entre les mêmes couleurs, mais en utilisant le format HSL
+$colori = Colore::gradient('orchid', 'palegreen', 5, 'hsl');
+
+// Pour utiliser le dégradé en CSS, plaçons les couleurs dans la syntaxe de dégradé CSS
+$gradiente = 'linear-gradient(to right, ' . implode(', ', array_map(function($c) { return $c->name() ?? $c->rgb() })) . ')';
+
+// En plaçant ceci comme valeur de background-image en CSS, le dégradé serait affiché
+$gradiente == 'linear-gradient(to right, orchid, rgb(227, 118, 158), darksalmon, rgb(241, 221, 133), rgb(204, 246, 142), palegreen)' 
 ```

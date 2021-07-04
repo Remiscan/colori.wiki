@@ -796,14 +796,16 @@ The static method ```gradient``` generates a gradient between two colors that av
 ### How to use:
 
 ```php
-$result = Colore::gradient($start, $end, $steps);
+$result = Colore::gradient($start, $end, $steps, $format);
 ```
 
 **It takes these arguments**:
 
 - ```$start``` and ```$end```: two ```Colore```-class objects or strings in a format compatible with ```new Colore()```.
 
-- ```$steps``` (default = ```5```): the number of steps – meaning the number of calculated colors – to go from ```$start``` to ```$end```. The higher this number, the smoother the gradient and the more it avoids the grey zone.
+- ```$steps``` (default = ```5```): the number of steps – meaning the number of calculated colors – to go from ```$start``` to ```$end```. The higher this number, the smoother the gradient and the more it avoids the desaturated zone.
+
+- ```$format``` (default = ```lch```): the name of the format whose properties will be used to compute the gradient.
 
 **It returns** an ```Array``` of length ```$steps + 1``` containing ```Colore```-class objects: ```[$start, $color2, $color3, ..., $end]```.
 
@@ -812,9 +814,20 @@ $result = Colore::gradient($start, $end, $steps);
 ```php
 $colori = Colore::gradient('indigo', 'orange');
 
-// To use this gradient in CSS, let's use the calculated colors in the linear-gradient CSS function:
+// To use this gradient in CSS, let's use the calculated colors in the linear-gradient CSS function
 $gradiente = `linear-gradient(to right, ${colori.map(c => c->name() || c->rgb()).join(', ')})`;
 
 // By using this as a background-image in CSS, the gradient would be displayed
 $$gradiente == 'linear-gradient(to right, indigo, rgb(137, 0, 116), rgb(192, 0, 105), rgb(238, 42, 80), rgb(255, 109, 52), orange)'
+```
+
+```php
+// Let's compute a gradient between the same colors, but using the HSL format
+$colori = Colore::gradient('orchid', 'palegreen', 5, 'hsl');
+
+// To use this gradient in CSS, let's use the calculated colors in the linear-gradient CSS function
+$gradiente = 'linear-gradient(to right, ' . implode(', ', array_map(function($c) { return $c->name() ?? $c->rgb() })) . ')';
+
+// By using this as a background-image in CSS, the gradient would be displayed
+$gradiente == 'linear-gradient(to right, orchid, rgb(227, 118, 158), darksalmon, rgb(241, 221, 133), rgb(204, 246, 142), palegreen)' 
 ```
