@@ -33,7 +33,7 @@
 Il suffit de télécharger le fichier [colori.js](https://github.com/Remiscan/colori/releases/latest/download/colori.js), puis de l'importer dans votre code JavaScript comme suit :
 
 ```javascript
-import Colore from 'colori.js';
+import Colore from './colori.js';
 ```
 
 Vous pouvez remplacer ```Colore``` par un autre nom pour nommer la classe différemment. Dans cette documentation, nous utiliserons ```Colore```.
